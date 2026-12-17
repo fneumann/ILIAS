@@ -40,7 +40,11 @@ class ilObjGeneralSettingsGUI extends ilObject2GUI
             $this->ctrl,
             $this->tpl,
             $this->lng,
-            $this->http->request(),
+            $this->http,
+            $this->refinery,
+            $this->ui_factory,
+            $this->ui_renderer,
+            $this->toolbar,
             new HeaderTitleRepo(),
             $this->checkPermissionBool('write')
         );

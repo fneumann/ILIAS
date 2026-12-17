@@ -24,6 +24,7 @@ use ilDBInterface;
 use ilObjUser;
 use ilStr;
 use ilObject;
+use ilDBConstants;
 
 readonly class HeaderTitleRepo
 {
@@ -41,74 +42,124 @@ readonly class HeaderTitleRepo
 
     public function getHeaderTitle(): string
     {
-        $title = '';
-
-        $q = "SELECT title FROM object_translation " .
-            "WHERE obj_id = " . $this->db->quote($this->obj_id, 'integer') . " " .
-            "AND lang_default = 1";
-        $r = $this->db->query($q);
-        $row = $this->db->fetchObject($r);
-        if ($row !== null) {
-            $title = (string) $row->title;
+        $query = "SELECT title FROM object_translation WHERE obj_id = %s AND lang_code = %s LIMIT 1";
+        $result = $this->db->queryF(
+            $query,
+            [ilDBConstants::T_INTEGER, ilDBConstants::T_TEXT],
+            [$this->obj_id, $this->user->getCurrentLanguage()]
+        );
+        if ($row = $this->db->fetchAssoc($result)) {
+            return (string) $row['title'];
         }
 
-        $q = "SELECT title FROM object_translation " .
-            "WHERE obj_id = " . $this->db->quote($this->obj_id, 'integer') . " " .
-            "AND lang_code = " .
-            $this->db->quote($this->user->getCurrentLanguage(), 'text') . " " .
-            "AND NOT lang_default = 1";
-        $r = $this->db->query($q);
-        $row = $this->db->fetchObject($r);
-
-        if ($row !== null) {
-            $title = (string) $row->title;
+        $query = "SELECT title FROM object_translation WHERE obj_id = %s AND lang_default = 1 LIMIT 1";
+        $result = $this->db->queryF(
+            $query,
+            [ilDBConstants::T_INTEGER],
+            [$this->obj_id]
+        );
+        if ($row = $this->db->fetchAssoc($result)) {
+            return (string) $row['title'];
         }
 
-        return $title;
+        return '';
     }
 
-    public function getHeaderTitleTranslations(): array
+    /**
+     * Get the language codes of languages for which records exist
+     * @return string[]
+     */
+    public function getLangCodes(): array
     {
-        $q = "SELECT * FROM object_translation WHERE obj_id = " .
-            $this->db->quote($this->obj_id, 'integer') . " ORDER BY lang_default DESC";
-        $r = $this->db->query($q);
+        $query = "SELECT DISTINCT lang_code FROM object_translation WHERE obj_id = %s";
+        $result = $this->db->queryF(
+            $query,
+            [ilDBConstants::T_INTEGER],
+            [$this->obj_id]
+        );
+        $codes = [];
+        while ($row = $this->db->fetchAssoc($result)) {
+            $codes[] = (string) $row['lang_code'];
+        }
+        return $codes;
+    }
 
-        $num = 0;
-        while ($row = $this->db->fetchObject($r)) {
-            $data["Fobject"][$num] = array("title" => $row->title,
-                                           "desc" => ilStr::shortenTextExtended(
-                                               (string) $row->description,
-                                               ilObject::DESC_LENGTH,
-                                               true
-                                           ),
-                                           "lang" => $row->lang_code
+    public function getRecord(string $lang_code): ?HeaderTitleRecord
+    {
+        $query = "SELECT * FROM object_translation WHERE obj_id = %s AND lang_code = %s LIMIT 1";
+        $result = $this->db->queryF(
+            $query,
+            [ilDBConstants::T_INTEGER, ilDBConstants::T_TEXT],
+            [$this->obj_id, $lang_code]
+        );
+        if ($row = $this->db->fetchAssoc($result)) {
+            return new HeaderTitleRecord(
+                (string) $row['lang_code'],
+                (string) $row['title'],
+                (bool) $row['lang_default']
             );
-            $num++;
         }
 
-        // first entry is always the default language
-        $data["default_language"] = 0;
-
-        return $data ?? [];
+        return null;
     }
 
-    public function removeHeaderTitleTranslations(): void
+    /**
+     * @return HeaderTitleRecord[]
+     */
+    public function getRecords(): array
     {
-        $query = "DELETE FROM object_translation WHERE obj_id= " .
-            $this->db->quote($this->obj_id, 'integer');
-        $this->db->manipulate($query);
+        $query = "SELECT * FROM object_translation WHERE obj_id = %s";
+        $result = $this->db->queryF(
+            $query,
+            [ilDBConstants::T_INTEGER],
+            [$this->obj_id]
+        );
+        $records = [];
+        while ($row = $this->db->fetchAssoc($result)) {
+            $records[] = new HeaderTitleRecord(
+                (string) $row['lang_code'],
+                (string) $row['title'],
+                (bool) $row['lang_default']
+            );
+        }
+        return $records;
     }
 
-    public function addHeaderTitleTranslation(string $a_title, string $a_lang, bool $a_lang_default): void
+    /**
+     * Save a record
+     * If the record is the default, the default status of all other records is removed
+     */
+    public function saveRecord(HeaderTitleRecord $record): void
     {
-        $query = "INSERT INTO object_translation " .
-            "(obj_id,title,description,lang_code,lang_default) " .
-            "VALUES " .
-            "(" . $this->db->quote($this->obj_id, 'integer') . "," .
-            $this->db->quote($a_title, 'text') . "," .
-            $this->db->quote('', 'text') . "," .
-            $this->db->quote($a_lang, 'text') . "," .
-            $this->db->quote($a_lang_default, 'integer') . ")";
-        $res = $this->db->manipulate($query);
+        $this->db->replace(
+            'object_translation',
+            [
+                'obj_id' => [ilDBConstants::T_INTEGER, $this->obj_id],
+                'lang_code' => [ilDBConstants::T_TEXT, $record->getLangCode()]
+            ],
+            [
+                'title' => [ilDBConstants::T_TEXT, $record->getTitle()],
+                'lang_default' => [ilDBConstants::T_INTEGER, (int) $record->isDefault()]
+            ]
+        );
+
+        if ($record->isDefault()) {
+            $this->db->manipulateF(
+                "UPDATE object_translation SET lang_default = 0 WHERE obj_id = %s AND lang_code <> %s",
+                [ilDBConstants::T_INTEGER, ilDBConstants::T_TEXT],
+                [$this->obj_id, $record->getLangCode()]
+            );
+        }
+    }
+
+    public function deleteRecord(string $lang_code): void
+    {
+        $query = "DELETE FROM object_translation WHERE obj_id = %s AND lang_code = %s";
+
+        $this->db->manipulateF(
+            $query,
+            [ilDBConstants::T_INTEGER, ilDBConstants::T_TEXT],
+            [$this->obj_id, $lang_code]
+        );
     }
 }
