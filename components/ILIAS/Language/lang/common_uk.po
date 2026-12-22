@@ -871,9 +871,6 @@ msgstr "Змінити"
 msgid "change_assignment"
 msgstr "Змінити призначення"
 
-msgid "change_header_title"
-msgstr "Редагувати Назву Заголовку"
-
 #, fuzzy
 msgid "change_owner"
 msgstr "Change owner"
@@ -3056,9 +3053,6 @@ msgstr "Insert Heading - Click to insert a heading."
 #, fuzzy
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Назва Заголовку"
 
 #, fuzzy
 msgid "header_visible_registration"

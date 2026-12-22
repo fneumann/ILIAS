@@ -348,6 +348,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Pasirinkite ar vartotojas turi pasirinkti autorizavimo būdą prisijungimo lange ar tai parenkama nustatyta seka."
 
+msgid "change_header_title"
+msgstr "Redaguoti Antraštės Pavadinimą"
+
 msgid "clean"
 msgstr "Išvalyti"
 
@@ -397,6 +400,9 @@ msgstr "Number: %s"
 #, fuzzy
 msgid "group_export"
 msgstr "Visible in Groups"
+
+msgid "header_title"
+msgstr "Antraštės Pavadinimas"
 
 #, fuzzy
 msgid "history_loginname"

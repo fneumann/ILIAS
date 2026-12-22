@@ -762,9 +762,6 @@ msgstr "Ret"
 msgid "change_assignment"
 msgstr "Skift tildelinger"
 
-msgid "change_header_title"
-msgstr "Rediger overskift"
-
 msgid "change_owner"
 msgstr "Skift ejer"
 
@@ -2762,9 +2759,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Søgbar"
-
-msgid "header_title"
-msgstr "Overskrift"
 
 msgid "header_visible_registration"
 msgstr "Synlig i brugeroprettelse"

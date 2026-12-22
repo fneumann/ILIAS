@@ -773,9 +773,6 @@ msgstr "Αλλαγή"
 msgid "change_assignment"
 msgstr "Τροποποίηση αξιολόγησης"
 
-msgid "change_header_title"
-msgstr "Επεξεργασία Τίτλου Κεφαλίδας"
-
 msgid "change_owner"
 msgstr "Αλλαγή κατόχου"
 
@@ -2813,9 +2810,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Αναζητήσιμο"
-
-msgid "header_title"
-msgstr "Τίτλος Κεφαλίδας"
 
 #, fuzzy
 msgid "header_visible_registration"

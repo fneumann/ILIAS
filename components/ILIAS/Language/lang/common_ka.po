@@ -752,9 +752,6 @@ msgstr "ცვლილება"
 msgid "change_assignment"
 msgstr "დავალებისის შეცვლა"
 
-msgid "change_header_title"
-msgstr "სათაურის დასახელების რედაქტირება"
-
 msgid "change_owner"
 msgstr "მფლობელის  შეცვლა"
 
@@ -2706,9 +2703,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "მოძიებადი"
-
-msgid "header_title"
-msgstr "სათაურის დასახელება"
 
 msgid "header_visible_registration"
 msgstr "ხილვადია რეგისტრაციის დროს"

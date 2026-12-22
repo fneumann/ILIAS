@@ -750,9 +750,6 @@ msgstr "تغيير"
 msgid "change_assignment"
 msgstr "تغيير التعيين"
 
-msgid "change_header_title"
-msgstr "تعديل عنوان الترويسة"
-
 msgid "change_owner"
 msgstr "تغيير المالك"
 
@@ -2702,9 +2699,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "قابل للبحث"
-
-msgid "header_title"
-msgstr "عنوان الترويسة"
 
 msgid "header_visible_registration"
 msgstr " موجود في التسجيل"

@@ -716,9 +716,6 @@ msgstr "Cambiar"
 msgid "change_assignment"
 msgstr "Cambiar asignación"
 
-msgid "change_header_title"
-msgstr "Editar título del encabezado"
-
 msgid "change_owner"
 msgstr "Cambiar propietario"
 
@@ -2535,9 +2532,6 @@ msgstr "Insertar encabezado - Haga clic para insertar un encabezado."
 
 msgid "header_searchable"
 msgstr "Buscable"
-
-msgid "header_title"
-msgstr "Título del encabezado"
 
 msgid "header_visible_registration"
 msgstr "Visible en el registro"

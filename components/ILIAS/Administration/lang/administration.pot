@@ -5,6 +5,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "X-Domain: administration\n"
 
+msgid "add_header_title"
+msgstr ""
+
 msgid "adm_achievements"
 msgstr ""
 
@@ -266,6 +269,9 @@ msgstr ""
 msgid "auth_mode_determination_info"
 msgstr ""
 
+msgid "change_header_title"
+msgstr ""
+
 msgid "clean"
 msgstr ""
 
@@ -309,6 +315,9 @@ msgid "git_revision"
 msgstr ""
 
 msgid "group_export"
+msgstr ""
+
+msgid "header_title"
 msgstr ""
 
 msgid "history_loginname"

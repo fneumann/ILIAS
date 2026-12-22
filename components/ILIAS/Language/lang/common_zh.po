@@ -750,9 +750,6 @@ msgstr "更改"
 msgid "change_assignment"
 msgstr "更改任务"
 
-msgid "change_header_title"
-msgstr "编辑标题"
-
 msgid "change_owner"
 msgstr "更改所有者"
 
@@ -2701,9 +2698,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "可搜索"
-
-msgid "header_title"
-msgstr "标题头"
 
 msgid "header_visible_registration"
 msgstr "注册可见"

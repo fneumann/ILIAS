@@ -716,9 +716,6 @@ msgstr "Ändern"
 msgid "change_assignment"
 msgstr "Zuweisung ändern"
 
-msgid "change_header_title"
-msgstr "Installationsüberschrift bearbeiten"
-
 msgid "change_owner"
 msgstr "Speichern"
 
@@ -2530,9 +2527,6 @@ msgstr "Überschrift einfügen - Klicken Sie um eine Überschrift einzufügen"
 
 msgid "header_searchable"
 msgstr "Durchsuchbar"
-
-msgid "header_title"
-msgstr "Installationsüberschrift"
 
 msgid "header_visible_registration"
 msgstr "Sichtbar im Registrierungsformular"

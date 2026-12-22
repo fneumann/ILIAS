@@ -336,6 +336,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Zvolte jestli uživatelé si mají vybrat metodu své autentizace v přihlašovacím okně, nebo autentizace je prováděna pevnou sekvencí autentizačních metod."
 
+msgid "change_header_title"
+msgstr "Upravit název hlavičky"
+
 msgid "clean"
 msgstr "Vyčistit"
 
@@ -383,6 +386,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "Viditelné ve skupinách"
+
+msgid "header_title"
+msgstr "Název hlavičky"
 
 msgid "history_loginname"
 msgstr "Historie přihlašovacího jména"

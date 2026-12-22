@@ -750,9 +750,6 @@ msgstr "Değiştir"
 msgid "change_assignment"
 msgstr "Atananı Değiştir"
 
-msgid "change_header_title"
-msgstr "Sayfa Başlığını Değiştir"
-
 msgid "change_owner"
 msgstr "Sahibi değiştir"
 
@@ -2702,9 +2699,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Aranabilir"
-
-msgid "header_title"
-msgstr "Sayfa Başlığı"
 
 msgid "header_visible_registration"
 msgstr "Kayıtta Görünsün"

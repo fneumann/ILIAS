@@ -271,6 +271,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Här kan du ange om autentiseringsmetoden måste väljas av användarna vid inloggning eller om autentiseringsdata ska kontrolleras med hjälp av en fördefinierad sekvens."
 
+msgid "change_header_title"
+msgstr "Redigera rubrik för installation"
+
 msgid "clean"
 msgstr "Rensa upp"
 
@@ -315,6 +318,9 @@ msgstr "Nummer"
 
 msgid "group_export"
 msgstr "Visible i \"Medlemmar\" i grupper"
+
+msgid "header_title"
+msgstr "Installationsrubrik"
 
 msgid "history_loginname"
 msgstr "Historik över inloggningsnamn"

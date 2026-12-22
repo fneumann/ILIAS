@@ -294,6 +294,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "如果用户在登录屏幕上选择自己的身份验证方法或如果这是由一个固定的身份验证方法序列所管理"
 
+msgid "change_header_title"
+msgstr "编辑标题"
+
 msgid "clean"
 msgstr "清理"
 
@@ -341,6 +344,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "组中可见"
+
+msgid "header_title"
+msgstr "标题头"
 
 msgid "history_loginname"
 msgstr "登录名历史"

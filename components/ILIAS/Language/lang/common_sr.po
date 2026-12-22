@@ -873,9 +873,6 @@ msgstr "Promeni"
 msgid "change_assignment"
 msgstr "Promenite namenu"
 
-msgid "change_header_title"
-msgstr "Izmenite naziv zaglavlja"
-
 #, fuzzy
 msgid "change_owner"
 msgstr "Change owner"
@@ -3069,9 +3066,6 @@ msgstr "Insert Heading - Click to insert a heading."
 #, fuzzy
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Naziv zaglavlja"
 
 #, fuzzy
 msgid "header_visible_registration"

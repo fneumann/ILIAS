@@ -724,9 +724,6 @@ msgstr "Spremeni"
 msgid "change_assignment"
 msgstr "Spremeni dodelitev"
 
-msgid "change_header_title"
-msgstr "Uredi naslov namestitve"
-
 msgid "change_owner"
 msgstr "Spremeni imetnika"
 
@@ -2598,9 +2595,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Lahko se preišče"
-
-msgid "header_title"
-msgstr "Naslov namestitve"
 
 msgid "header_visible_registration"
 msgstr "Vidno v obrazcu za registracijo"

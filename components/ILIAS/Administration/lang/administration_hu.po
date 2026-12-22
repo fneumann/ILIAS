@@ -269,6 +269,9 @@ msgstr "Az alapértelmezett hitelesítési mód módosítása az alapértelmezet
 msgid "auth_mode_determination_info"
 msgstr "Jelölje be, ha a felhasználóknak ki kell választaniuk az azonosítási módot a bejelentkező képernyőn, vagy ha bejelentkezési módok rögzített sorrendjével kerül kezelésre."
 
+msgid "change_header_title"
+msgstr "Fejléccím módosítása"
+
 msgid "clean"
 msgstr "Rendbetétel"
 
@@ -313,6 +316,9 @@ msgstr "Szám: %s"
 
 msgid "group_export"
 msgstr "Látható a csoportokban"
+
+msgid "header_title"
+msgstr "Fejléccím"
 
 msgid "history_loginname"
 msgstr "Felhasználónév-előzmények"

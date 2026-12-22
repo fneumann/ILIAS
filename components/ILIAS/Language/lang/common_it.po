@@ -725,9 +725,6 @@ msgstr "Modifica"
 msgid "change_assignment"
 msgstr "Cambia incarico"
 
-msgid "change_header_title"
-msgstr "Modifica titolo intestazione"
-
 msgid "change_owner"
 msgstr "Modifica il propritario"
 
@@ -2597,9 +2594,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Ricercabile"
-
-msgid "header_title"
-msgstr "Intestazione"
 
 msgid "header_visible_registration"
 msgstr "Visibile nella registrazione"

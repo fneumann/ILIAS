@@ -723,9 +723,6 @@ msgstr "Modifier"
 msgid "change_assignment"
 msgstr "Modifier attribution"
 
-msgid "change_header_title"
-msgstr "Editer le Titre du Bandeau"
-
 msgid "change_owner"
 msgstr "Modifier le propriétaire"
 
@@ -2592,9 +2589,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Recherche"
-
-msgid "header_title"
-msgstr "Titre de Bandeau"
 
 msgid "header_visible_registration"
 msgstr "Visible dans l'inscription"

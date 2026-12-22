@@ -733,9 +733,6 @@ msgstr "Změnit"
 msgid "change_assignment"
 msgstr "Změnit přiřazení"
 
-msgid "change_header_title"
-msgstr "Upravit název hlavičky"
-
 msgid "change_owner"
 msgstr "Změnit vlastníka"
 
@@ -2623,9 +2620,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Prohledané"
-
-msgid "header_title"
-msgstr "Název hlavičky"
 
 msgid "header_visible_registration"
 msgstr "Viditelné v registraci"

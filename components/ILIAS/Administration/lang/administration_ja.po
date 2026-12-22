@@ -269,6 +269,9 @@ msgstr "デフォルト認証方式の変更は、デフォルト認証方式を
 msgid "auth_mode_determination_info"
 msgstr "ユーザがログイン画面で認証方式を選択するか、認証方式を固定化したシーケンスで管理するかいずれかを選びます。"
 
+msgid "change_header_title"
+msgstr "ヘッダータイトルを編集"
+
 msgid "clean"
 msgstr "クリーンアップ"
 
@@ -313,6 +316,9 @@ msgstr "番号: %s"
 
 msgid "group_export"
 msgstr "グループ内に表示"
+
+msgid "header_title"
+msgstr "ヘッダータイトル"
 
 msgid "history_loginname"
 msgstr "ログイン名履歴"

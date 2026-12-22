@@ -294,6 +294,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "აირჩიეთ, მომხმარებელი ირჩევს ავტორიზების მეთოდს შესვლისას ეკრანზე  თუ მას ავტორიზების მეთოდების დაყენებული თანმიმდევრობა მართავს"
 
+msgid "change_header_title"
+msgstr "სათაურის დასახელების რედაქტირება"
+
 msgid "clean"
 msgstr "გაასუფთავეთ"
 
@@ -341,6 +344,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "ხილვადია ჯგუფებში"
+
+msgid "header_title"
+msgstr "სათაურის დასახელება"
 
 msgid "history_loginname"
 msgstr "სისტემაში შესვლის სახელი ისტორია"

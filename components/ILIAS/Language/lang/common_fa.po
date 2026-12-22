@@ -751,9 +751,6 @@ msgstr "تغییر"
 msgid "change_assignment"
 msgstr "تغییر انتصاب"
 
-msgid "change_header_title"
-msgstr "ویرایش عنوان سربرگ"
-
 msgid "change_owner"
 msgstr "تغییر مالک"
 
@@ -2727,9 +2724,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "قابل جستجو"
-
-msgid "header_title"
-msgstr "عنوان سربرگ"
 
 msgid "header_visible_registration"
 msgstr "قابل مشاهده در ثبت نام"

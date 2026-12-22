@@ -271,6 +271,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Scegliere se l'utente deve selezionare il metodo di autentificazione o se questo è gestito automaticamente (con sequenza fissa di metodi di autentificazione)."
 
+msgid "change_header_title"
+msgstr "Modifica titolo intestazione"
+
 msgid "clean"
 msgstr "Ripulisci"
 
@@ -315,6 +318,9 @@ msgstr "Numero: %s"
 
 msgid "group_export"
 msgstr "Visibile nei Gruppi"
+
+msgid "header_title"
+msgstr "Intestazione"
 
 msgid "history_loginname"
 msgstr "Cronologia di Nomi di Login"

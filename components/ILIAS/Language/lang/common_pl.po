@@ -741,9 +741,6 @@ msgstr "Zmień"
 msgid "change_assignment"
 msgstr "Zmień przydział"
 
-msgid "change_header_title"
-msgstr "Edytuj tytuł nagłówka"
-
 msgid "change_owner"
 msgstr "Zmień właściciela"
 
@@ -2631,9 +2628,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Przeszukiwane"
-
-msgid "header_title"
-msgstr "Tytuł nagłówka"
 
 msgid "header_visible_registration"
 msgstr "Widoczne w formularzu rejestracyjnym"

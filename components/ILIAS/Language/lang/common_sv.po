@@ -719,9 +719,6 @@ msgstr "Förändring"
 msgid "change_assignment"
 msgstr "Ändra uppdrag"
 
-msgid "change_header_title"
-msgstr "Redigera rubrik för installation"
-
 # Modifierad som en del av arbetet med att integrera ett jämställdhetsperspektiv i ILIAS 8
 msgid "change_owner"
 msgstr "Save"
@@ -2582,9 +2579,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Sökbar"
-
-msgid "header_title"
-msgstr "Installationsrubrik"
 
 msgid "header_visible_registration"
 msgstr "Synlig i registreringsformuläret"

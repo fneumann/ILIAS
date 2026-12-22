@@ -269,6 +269,9 @@ msgstr "Die Änderung des Standard-Authentifizierungsverfahrens betrifft alle IL
 msgid "auth_mode_determination_info"
 msgstr "Hier kann festgelegt werden, ob die Authentifizierungsmethode beim Login von der jeweiligen Person ausgewählt werden muss oder ob die Authentifizierungsdaten anhand einer vorgegebenen Reihenfolge überprüft werden sollen."
 
+msgid "change_header_title"
+msgstr "Installationsüberschrift bearbeiten"
+
 msgid "clean"
 msgstr "Räume auf"
 
@@ -313,6 +316,9 @@ msgstr "Nummer: %s"
 
 msgid "group_export"
 msgstr "Sichtbar in „Mitglieder“ in Gruppen"
+
+msgid "header_title"
+msgstr "Installationsüberschrift"
 
 msgid "history_loginname"
 msgstr "Verlauf der Anmeldenamen"

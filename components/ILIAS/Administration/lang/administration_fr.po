@@ -271,6 +271,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Choisir si les utilisateurs doivent sélectionner leur méthode d'authenfication sur l'écran de connexion ou si l'administration fige les méthodes d'authentification."
 
+msgid "change_header_title"
+msgstr "Editer le Titre du Bandeau"
+
 msgid "clean"
 msgstr "Nettoyer"
 
@@ -315,6 +318,9 @@ msgstr "Numéro: %s"
 
 msgid "group_export"
 msgstr "Visible dans les groupes"
+
+msgid "header_title"
+msgstr "Titre de Bandeau"
 
 msgid "history_loginname"
 msgstr "Historique du nom de connexion (login)"

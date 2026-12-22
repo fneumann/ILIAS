@@ -716,9 +716,6 @@ msgstr "Változtatás"
 msgid "change_assignment"
 msgstr "Hozzárendelés változtatása"
 
-msgid "change_header_title"
-msgstr "Fejléccím módosítása"
-
 msgid "change_owner"
 msgstr "Tulajdonos cseréje"
 
@@ -2535,9 +2532,6 @@ msgstr "Címsor beillesztése - Kattintson címsor beillesztéséhez."
 
 msgid "header_searchable"
 msgstr "Kereshető"
-
-msgid "header_title"
-msgstr "Fejléccím"
 
 msgid "header_visible_registration"
 msgstr "Látható a ‘Regisztráció’ alatt"

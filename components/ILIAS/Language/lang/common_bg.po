@@ -870,9 +870,6 @@ msgstr "Промяна"
 msgid "change_assignment"
 msgstr "Промяна на определения статус"
 
-msgid "change_header_title"
-msgstr "Редактиране на заглавието"
-
 #, fuzzy
 msgid "change_owner"
 msgstr "Change owner"
@@ -3068,9 +3065,6 @@ msgstr "Insert Heading - Click to insert a heading."
 #, fuzzy
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Заглавие на водач"
 
 #, fuzzy
 msgid "header_visible_registration"

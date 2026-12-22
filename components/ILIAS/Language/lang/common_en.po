@@ -716,9 +716,6 @@ msgstr "Change"
 msgid "change_assignment"
 msgstr "Change assignment"
 
-msgid "change_header_title"
-msgstr "Edit Header Title"
-
 msgid "change_owner"
 msgstr "Change Owner"
 
@@ -2530,9 +2527,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Header Title"
 
 msgid "header_visible_registration"
 msgstr "Visible in Registration"

@@ -749,9 +749,6 @@ msgstr "Изменить"
 msgid "change_assignment"
 msgstr "Изменить задания"
 
-msgid "change_header_title"
-msgstr "Редактировать заголовок издания"
-
 msgid "change_owner"
 msgstr "Сменить владельца"
 
@@ -2668,9 +2665,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Текст заголовка"
 
 msgid "header_visible_registration"
 msgstr "Visible in Registration"

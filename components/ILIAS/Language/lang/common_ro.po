@@ -876,9 +876,6 @@ msgstr "Schimbati"
 msgid "change_assignment"
 msgstr "Schimbati desemnarea"
 
-msgid "change_header_title"
-msgstr "Editati Titlul"
-
 #, fuzzy
 msgid "change_owner"
 msgstr "Change owner"
@@ -3084,9 +3081,6 @@ msgstr "Insert Heading - Click to insert a heading."
 #, fuzzy
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Titlu"
 
 #, fuzzy
 msgid "header_visible_registration"

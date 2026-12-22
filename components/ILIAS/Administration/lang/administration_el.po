@@ -348,6 +348,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Επιλέξτε για το εαν οι χρήστες θα μπορούν να επιλέγουν μέθοδο αναγνώρισης ή αυτή θα είναι προκαθορισμένη απο μια αλληλουχία προκαθορισμένων γεγονότων"
 
+msgid "change_header_title"
+msgstr "Επεξεργασία Τίτλου Κεφαλίδας"
+
 msgid "clean"
 msgstr "Καθαρισμός"
 
@@ -396,6 +399,9 @@ msgstr "Number: %s"
 #, fuzzy
 msgid "group_export"
 msgstr "Visible in Groups"
+
+msgid "header_title"
+msgstr "Τίτλος Κεφαλίδας"
 
 #, fuzzy
 msgid "history_loginname"

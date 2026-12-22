@@ -733,9 +733,6 @@ msgstr "Palavra-passe errada"
 msgid "change_assignment"
 msgstr "Adicionar exercício"
 
-msgid "change_header_title"
-msgstr "Editar título do cabeçalho"
-
 msgid "change_owner"
 msgstr "Mudar proprietário"
 
@@ -2624,9 +2621,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Pesquisável"
-
-msgid "header_title"
-msgstr "Título do cabeçalho"
 
 msgid "header_visible_registration"
 msgstr "Visível no registo"

@@ -747,9 +747,6 @@ msgstr "Muuda"
 msgid "change_assignment"
 msgstr "Muuda omistust"
 
-msgid "change_header_title"
-msgstr "Muuda päise pealkirja"
-
 msgid "change_owner"
 msgstr "Muuda omanikku"
 
@@ -2665,9 +2662,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Otsitav"
-
-msgid "header_title"
-msgstr "Päise nimetus"
 
 msgid "header_visible_registration"
 msgstr "Nähtav registreerumisel"

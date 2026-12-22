@@ -294,6 +294,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "اختر فيما اذا توجب على المستخدمين اختيار طرق المصادقة الخاصة بهم على شاشة الدخول او اذا تم ادارة ذلك بسلسلة من طرق المصادقة"
 
+msgid "change_header_title"
+msgstr "تعديل عنوان الترويسة"
+
 msgid "clean"
 msgstr "تنظيف"
 
@@ -341,6 +344,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "موجود في المجموعة"
+
+msgid "header_title"
+msgstr "عنوان الترويسة"
 
 msgid "history_loginname"
 msgstr "تأريخ اسم الدخول"

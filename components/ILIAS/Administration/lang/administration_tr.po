@@ -294,6 +294,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Kullanıcıların oturum açma ekranında kimlik doğrulama yöntemini seçebilmesi veya sabit kimlik doğrulama yöntemi kullanılması için birini seçin."
 
+msgid "change_header_title"
+msgstr "Sayfa Başlığını Değiştir"
+
 msgid "clean"
 msgstr "Temizleyin"
 
@@ -341,6 +344,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "Gruplarda Görünsün"
+
+msgid "header_title"
+msgstr "Sayfa Başlığı"
 
 msgid "history_loginname"
 msgstr "Oturum Açma Adı Geçmişi"

@@ -747,9 +747,6 @@ msgstr "Wijzigen"
 msgid "change_assignment"
 msgstr "Toewijzing wijzigen"
 
-msgid "change_header_title"
-msgstr "Wijzig hoofdtitel"
-
 msgid "change_owner"
 msgstr "Van eigenaar veranderen"
 
@@ -2665,9 +2662,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Zoekbaar"
-
-msgid "header_title"
-msgstr "Hoofdtitel"
 
 msgid "header_visible_registration"
 msgstr "Zichtbaar tijdens aanmelding"

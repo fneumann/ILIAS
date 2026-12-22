@@ -733,9 +733,6 @@ msgstr "Promijeni"
 msgid "change_assignment"
 msgstr "Promijeni zadatak"
 
-msgid "change_header_title"
-msgstr "Uredi naslov zaglavlja"
-
 msgid "change_owner"
 msgstr "Promijeni vlasnika"
 
@@ -2622,9 +2619,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Može se pretraživati"
-
-msgid "header_title"
-msgstr "Naslov zaglavlja"
 
 msgid "header_visible_registration"
 msgstr "Vidljivo u Registraciji"

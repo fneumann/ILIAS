@@ -280,6 +280,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Określ czy użytkownik ma wybierać metodę uwierzytelniania na ekranie logowania czy też ma to być realizowane sekwencją."
 
+msgid "change_header_title"
+msgstr "Edytuj tytuł nagłówka"
+
 msgid "clean"
 msgstr "Wyczyść"
 
@@ -324,6 +327,9 @@ msgstr "Numer: %s"
 
 msgid "group_export"
 msgstr "Eksport grupy"
+
+msgid "header_title"
+msgstr "Tytuł nagłówka"
 
 msgid "history_loginname"
 msgstr "Historia nazw użytkownika"

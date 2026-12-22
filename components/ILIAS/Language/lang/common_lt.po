@@ -791,9 +791,6 @@ msgstr "Keisti"
 msgid "change_assignment"
 msgstr "Pakeisti priskyrimą"
 
-msgid "change_header_title"
-msgstr "Redaguoti Antraštės Pavadinimą"
-
 msgid "change_owner"
 msgstr "Keisti vartotoją"
 
@@ -2884,9 +2881,6 @@ msgstr "Insert Heading - Click to insert a heading."
 
 msgid "header_searchable"
 msgstr "Ieškotina"
-
-msgid "header_title"
-msgstr "Antraštės Pavadinimas"
 
 #, fuzzy
 msgid "header_visible_registration"

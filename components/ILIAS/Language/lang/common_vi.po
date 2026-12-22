@@ -849,9 +849,6 @@ msgstr "Thay đổi"
 msgid "change_assignment"
 msgstr "Thay đổi nhiệm vụ"
 
-msgid "change_header_title"
-msgstr "Sửa tiêu đề"
-
 msgid "change_owner"
 msgstr "Thay đổi chủ nhân"
 
@@ -2994,9 +2991,6 @@ msgstr "Insert Heading - Click to insert a heading."
 #, fuzzy
 msgid "header_searchable"
 msgstr "Searchable"
-
-msgid "header_title"
-msgstr "Tiêu đề trên cùng"
 
 #, fuzzy
 msgid "header_visible_registration"

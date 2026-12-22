@@ -269,6 +269,9 @@ msgstr "Cambiar el método de autenticación predeterminado afecta a todas las c
 msgid "auth_mode_determination_info"
 msgstr "Elija si los usuarios deben seleccionar su método de autenticación en la pantalla de inicio de sesión o si esto se gestiona mediante una secuencia fija de métodos de autenticación."
 
+msgid "change_header_title"
+msgstr "Editar título del encabezado"
+
 msgid "clean"
 msgstr "Limpiar"
 
@@ -313,6 +316,9 @@ msgstr "Número: %s"
 
 msgid "group_export"
 msgstr "Visible en los grupos"
+
+msgid "header_title"
+msgstr "Título del encabezado"
 
 msgid "history_loginname"
 msgstr "Historial de nombres de usuario"

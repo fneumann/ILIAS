@@ -716,9 +716,6 @@ msgstr "変更"
 msgid "change_assignment"
 msgstr "割当て変更"
 
-msgid "change_header_title"
-msgstr "ヘッダータイトルを編集"
-
 msgid "change_owner"
 msgstr "オーナーを変更"
 
@@ -2535,9 +2532,6 @@ msgstr "ヘッダー挿入 - クリックしてヘッダ挿入"
 
 msgid "header_searchable"
 msgstr "検索可能"
-
-msgid "header_title"
-msgstr "ヘッダータイトル"
 
 msgid "header_visible_registration"
 msgstr "登録の表示"

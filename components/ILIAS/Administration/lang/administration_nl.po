@@ -290,6 +290,9 @@ msgstr "Changing the default authentication method affects all user accounts con
 msgid "auth_mode_determination_info"
 msgstr "Kies of een gebruiker zijn authenticatie methode in het login scherm moet kiezen of dat dit wordt gedaan door een vaste volgorde van authenticatie methoden"
 
+msgid "change_header_title"
+msgstr "Wijzig hoofdtitel"
+
 msgid "clean"
 msgstr "Opruimen"
 
@@ -337,6 +340,9 @@ msgstr "Number: %s"
 
 msgid "group_export"
 msgstr "Zichtbaar in groepen"
+
+msgid "header_title"
+msgstr "Hoofdtitel"
 
 msgid "history_loginname"
 msgstr "Gebruikersnaam Historie"
