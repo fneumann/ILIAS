@@ -57,6 +57,7 @@ class DefaultEnvironment implements Environment
     private const string TAB_ID_ANSWER_FORM = 'answer_form';
 
     private ?Properties $answer_form_properties = null;
+    private ?URI $return_uri = null;
 
     private bool $default_sub_action = false;
     private bool $is_in_creation_context = false;
@@ -337,6 +338,23 @@ class DefaultEnvironment implements Environment
     ): self {
         $clone = clone $this;
         $clone->is_in_creation_context = $is_in_creation_context;
+        return $clone;
+    }
+
+    public function getReturnUri(): ?URI
+    {
+        return $this->return_uri;
+    }
+
+    /**
+     * Where to go after the creation of an answer form was finished or canceled,
+     * if the answer form isn't placed on a page.
+     */
+    public function withReturnUri(
+        URI $return_uri
+    ): self {
+        $clone = clone $this;
+        $clone->return_uri = $return_uri;
         return $clone;
     }
 
@@ -645,6 +663,10 @@ class DefaultEnvironment implements Environment
     {
         if (!$this->is_in_creation_context) {
             return $this->withDefaultSubAction()->getUrlBuilder();
+        }
+
+        if ($this->return_uri !== null) {
+            return new URLBuilder($this->return_uri);
         }
 
         if (!$this->isCreateModeSimple()) {

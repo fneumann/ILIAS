@@ -54,6 +54,12 @@ use ILIAS\UI\Renderer as UIRenderer;
 
 class Question implements Clonable
 {
+    /**
+     * Marks questions that only serve as container for answer forms used
+     * directly by a consumer. They have neither a page nor a stimulus.
+     */
+    public const int PAGE_ID_WITHOUT_PAGE = 0;
+
     private ?CreateModes $create_mode = null;
     private bool $linking_information_updated = false;
     private bool $self_updated = false;
@@ -122,6 +128,12 @@ class Question implements Clonable
     public function getPageId(): ?int
     {
         return $this->page_id;
+    }
+
+    public function hasPage(): bool
+    {
+        return $this->page_id !== null
+            && $this->page_id !== self::PAGE_ID_WITHOUT_PAGE;
     }
 
     public function withPageId(
@@ -268,6 +280,14 @@ class Question implements Clonable
     public function getFirstAnswerFormIdForMigration(): Uuid
     {
         return reset($this->answer_forms)->getAnswerFormId();
+    }
+
+    /**
+     * @return array<string, AnswerFormProperties>
+     */
+    public function getAllAnswerFormProperties(): array
+    {
+        return $this->answer_forms;
     }
 
     public function getAnswerFormPropertiesByIdString(

@@ -52,7 +52,7 @@ class AnswerOptions implements Clonable
         $this->answer_options_awarding_points = $this->buildAnswerOptionsAwardingPointsFromAnswerOptions($answer_options);
     }
 
-    public function getMaxAvailablePoints(): float
+    public function getMaxAvailablePoints(): ?float
     {
         return array_reduce(
             $this->answer_options_awarding_points,

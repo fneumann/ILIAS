@@ -4278,6 +4278,9 @@ msgstr ""
 msgid "obj_adve_desc"
 msgstr ""
 
+msgid "obj_afrm"
+msgstr ""
+
 msgid "obj_ass"
 msgstr ""
 
@@ -5119,6 +5122,9 @@ msgid "objects"
 msgstr ""
 
 msgid "objf"
+msgstr ""
+
+msgid "objs_afrm"
 msgstr ""
 
 msgid "objs_bibl"

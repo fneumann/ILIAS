@@ -35,6 +35,7 @@ use ILIAS\Questions\Persistence\Query;
 use ILIAS\Questions\Persistence\Manipulate;
 use ILIAS\Questions\Persistence\ManipulationType;
 use ILIAS\Questions\Persistence\TableNameBuilder;
+use ILIAS\Questions\Persistence\Where;
 use ILIAS\Questions\Presentation\Definitions\DefaultEnvironment;
 use ILIAS\Questions\Presentation\Definitions\OverviewTableColumns;
 use ILIAS\Data\UUID\Factory as UuidFactory;
@@ -76,6 +77,53 @@ class Repository
     }
 
     /**
+     * Returns the question without page that holds the answer forms used
+     * directly by the given object. Migrated questions still waiting for the
+     * migration of their page don't have a page either and are thus excluded.
+     */
+    public function getAnswerFormContainerFor(
+        int $parent_obj_id
+    ): ?Question {
+        $questions_table = $this->core_table_names_builder
+            ->getTableNameFor(TableTypes::Questions);
+        $linking_table = $this->core_table_names_builder
+            ->getTableNameFor(TableTypes::Linking);
+        $migrations_table = $this->core_table_names_builder
+            ->getTableNameFor(TableTypes::MigrationsTable);
+
+        $question_id = $this->db->fetchObject(
+            $this->db->queryF(
+                "SELECT q.id FROM {$questions_table} q" . PHP_EOL
+                . "INNER JOIN {$linking_table} l ON l.question_id = q.id" . PHP_EOL
+                . "LEFT JOIN {$migrations_table} m ON m.new_question_id = q.id" . PHP_EOL
+                . 'WHERE l.obj_id = %s AND q.page_id = %s' . PHP_EOL
+                . 'AND m.new_question_id IS NULL' . PHP_EOL
+                . 'ORDER BY q.created, q.id',
+                [FieldDefinition::T_INTEGER, FieldDefinition::T_INTEGER],
+                [$parent_obj_id, Question::PAGE_ID_WITHOUT_PAGE]
+            )
+        )?->id;
+
+        return $question_id === null
+            ? null
+            : $this->getForQuestionId(
+                $this->uuid_factory->fromString($question_id)
+            );
+    }
+
+    public function createAnswerFormContainerFor(
+        int $parent_obj_id
+    ): Question {
+        $container = $this->getNew($parent_obj_id)
+            ->withPageId(Question::PAGE_ID_WITHOUT_PAGE);
+        $this->create([$container]);
+        return $container;
+    }
+
+    /**
+     * Questions without page are not included, as they are only containers for
+     * answer forms managed by the consumer.
+     *
      * @return \Generator<\ILIAS\Questions\Question\QuestionImplementation>
      */
     public function getQuestionDataOnlyForAllQuestions(
@@ -86,6 +134,8 @@ class Repository
         $questions_query = $this->addFilterToQuery(
             $this->buildQuestionsQuery(
                 $this->buildMainOrder($order)
+            )->withAdditionalWhere(
+                $this->buildHasPageWhere()
             ),
             $filter_data
         );
@@ -116,9 +166,15 @@ class Repository
 
         $query = "SELECT count({$id_column->getColumnString()}) cnt FROM {$id_column->getTableName()}";
 
+        $has_page = $this->buildHasPageWhere();
+
         return $this->db->fetchObject(
             $filter_data === [] || array_filter($filter_data) === []
-                ? $this->db->query($query)
+                ? $this->db->queryF(
+                    "{$query} WHERE {$has_page->toSql()}",
+                    [$has_page->getRight()->getType()],
+                    [$has_page->getRight()->getValue()]
+                )
                 : $this->buildCountStatementWithWhereClause($id_column, $query, $filter_data)
         )->cnt;
     }
@@ -252,7 +308,9 @@ class Repository
         )->run();
 
         foreach ($questions as $question) {
-            (new \QstsQuestionPage($question->getPageId()))->delete();
+            if ($question->hasPage()) {
+                (new \QstsQuestionPage($question->getPageId()))->delete();
+            }
         }
     }
 
@@ -538,9 +596,10 @@ class Repository
         string $query,
         array $filter_data
     ): \ilDBStatement {
-        $where_string = [];
-        $types = [];
-        $values = [];
+        $has_page = $this->buildHasPageWhere();
+        $where_string = [$has_page->toSql()];
+        $types = [$has_page->getRight()->getType()];
+        $values = [$has_page->getRight()->getValue()];
         foreach ($filter_data as $key => $value) {
             [
                 'column' => $filter_column,
@@ -623,6 +682,24 @@ class Repository
                 $value
             )
         ];
+    }
+
+    private function buildHasPageWhere(): Where
+    {
+        return $this->persistence_factory->where(
+            $this->persistence_factory->column(
+                $this->persistence_factory->table(
+                    $this->core_table_names_builder,
+                    TableTypes::Questions
+                ),
+                'page_id'
+            ),
+            $this->persistence_factory->value(
+                FieldDefinition::T_INTEGER,
+                Question::PAGE_ID_WITHOUT_PAGE
+            ),
+            Operator::Unequal
+        );
     }
 
     private function buildManipulate(): Manipulate

@@ -1763,6 +1763,9 @@ msgstr ""
 msgid "rbac_copy_role_remove_perm"
 msgstr ""
 
+msgid "rbac_create_afrm"
+msgstr ""
+
 msgid "rbac_create_bibl"
 msgstr ""
 

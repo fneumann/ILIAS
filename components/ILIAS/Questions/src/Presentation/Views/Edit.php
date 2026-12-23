@@ -208,37 +208,34 @@ class Edit
             $environment = $environment->withCreateModeParameter();
         }
 
-        $answer_form_type_class_hash = $environment->getTypeClassHash();
+        return $this->buildCreateAnswerFormUI(
+            $environment,
+            $question,
+            $content_object
+        );
+    }
 
-        if ($answer_form_type_class_hash !== '') {
-            $type_definition = $this->answer_form_factory
-                ->getTypeDefinitionFromSelectValue($answer_form_type_class_hash);
+    /**
+     * Creates an answer form without placing it on a page. There will be no
+     * input for a stimulus, independently of the configured create mode.
+     */
+    public function getCreateAnswerFormWithoutPage(
+        URI $base_uri,
+        URI $return_uri,
+        Question $question
+    ): array|Component {
+        $environment = $this->buildEnvironment($base_uri)
+            ->withIsInCreationContext(true)
+            ->withReturnUri($return_uri)
+            ->withQuestionIdParameter($question->getId());
 
-            return $this->forwardCreateAnswerFormCmd(
-                $environment->withAnswerFormProperties(
-                    $type_definition->buildProperties(
-                        $this->answer_form_factory->getDefaultTypeGenericProperties(
-                            $question->getId(),
-                            $type_definition,
-                            $environment->getAnswerFormId(),
-                        ),
-                        null
-                    )
-                )->withAnswerFormTypeHashParameter($answer_form_type_class_hash),
-                $question,
-                $content_object,
-                $type_definition->getEditView()
-            )->getUI();
-        }
+        $environment->setEditAnswerFormBackTarget();
 
-        return match($environment->getAction()) {
-            self::ACTION_CREATE_ANSWER_FORM => $this->processCreateAnswerForm(
-                $environment,
-                $question,
-                $content_object
-            )->getUI(),
-            default => $this->buildCreateAnswerForm($environment)->getUI()
-        };
+        return $this->buildCreateAnswerFormUI(
+            $environment,
+            $question,
+            null
+        );
     }
 
     public function getEditAnswerForm(
@@ -326,6 +323,47 @@ class Edit
             $question,
             $from_edit_view
         );
+    }
+
+    private function buildCreateAnswerFormUI(
+        DefaultEnvironment $environment,
+        Question $question,
+        ?\ilPCAnswerForm $content_object
+    ): array|Component {
+        $answer_form_type_class_hash = $environment->getTypeClassHash();
+
+        if ($answer_form_type_class_hash !== '') {
+            $type_definition = $this->answer_form_factory
+                ->getTypeDefinitionFromSelectValue($answer_form_type_class_hash);
+
+            return $this->forwardCreateAnswerFormCmd(
+                $environment->withAnswerFormProperties(
+                    $type_definition->buildProperties(
+                        $this->answer_form_factory->getDefaultTypeGenericProperties(
+                            $question->getId(),
+                            $type_definition,
+                            $environment->getAnswerFormId(),
+                        ),
+                        null
+                    )
+                )->withAnswerFormTypeHashParameter($answer_form_type_class_hash),
+                $question,
+                $content_object,
+                $type_definition->getEditView()
+            )->getUI();
+        }
+
+        return match($environment->getAction()) {
+            self::ACTION_CREATE_ANSWER_FORM => $this->processCreateAnswerForm(
+                $environment,
+                $question,
+                $content_object
+            )->getUI(),
+            default => $this->buildCreateAnswerForm(
+                $environment,
+                $this->isQuestionTextRequired($environment, $content_object)
+            )->getUI()
+        };
     }
 
     private function createQuestion(
@@ -501,9 +539,13 @@ class Edit
     private function processCreateAnswerForm(
         DefaultEnvironment $environment,
         Question $question,
-        \ilPCAnswerForm $content_object
+        ?\ilPCAnswerForm $content_object
     ): EditForm {
-        $form = $this->buildCreateAnswerForm($environment)
+        $question_text_required = $this->isQuestionTextRequired(
+            $environment,
+            $content_object
+        );
+        $form = $this->buildCreateAnswerForm($environment, $question_text_required)
             ->withRequest($this->http->request());
 
         $data = $form->getData();
@@ -511,7 +553,7 @@ class Edit
             return $form;
         }
 
-        if ($this->configuration_repository->isCreateModeSimple($environment)) {
+        if ($question_text_required) {
             $question_page = new \QstsQuestionPage($question->getPageId());
             $question_page->setQuestion($question);
             $question_page->addQuestionText($data['question_text']);
@@ -539,7 +581,7 @@ class Edit
     private function forwardCreateAnswerFormCmd(
         DefaultEnvironment $environment,
         Question $question,
-        \ilPCAnswerForm $content_object,
+        ?\ilPCAnswerForm $content_object,
         AnswerFormEditView $answer_form_edit_view
     ): ?EditForm {
         $action = $environment->getAction();
@@ -648,13 +690,19 @@ class Edit
     }
 
     private function createAnswerFormAndRedirect(
-        Environment $environment,
+        DefaultEnvironment $environment,
         Question $question,
-        \ilPCAnswerForm $content_object
+        ?\ilPCAnswerForm $content_object
     ): never {
         $this->questions_repository->update(
             [$question]
         );
+
+        if ($content_object === null) {
+            $this->ctrl->redirectToURL(
+                $environment->getReturnUri()->__toString()
+            );
+        }
 
         $content_object->create(
             $environment->getAnswerFormProperties()->getAnswerFormId()
@@ -754,13 +802,22 @@ class Edit
         );
     }
 
+    private function isQuestionTextRequired(
+        DefaultEnvironment $environment,
+        ?\ilPCAnswerForm $content_object
+    ): bool {
+        return $content_object !== null
+            && $this->configuration_repository->isCreateModeSimple($environment);
+    }
+
     private function buildCreateAnswerForm(
-        DefaultEnvironment $environment
+        DefaultEnvironment $environment,
+        bool $question_text_required
     ): EditForm {
         $if = $this->ui_factory->input();
 
         $inputs = [];
-        if ($this->configuration_repository->isCreateModeSimple($environment)) {
+        if ($question_text_required) {
             $inputs['question_text'] = $if->field()->textarea(
                 $this->lng->txt('question_text')
             )->withRequired(true);

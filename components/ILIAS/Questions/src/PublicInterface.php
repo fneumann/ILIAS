@@ -21,6 +21,7 @@ declare(strict_types=1);
 namespace ILIAS\Questions;
 
 use ILIAS\Questions\AnswerForm\Capabilities\Capability;
+use ILIAS\Questions\Presentation\Views\AnswerForms;
 use ILIAS\Questions\Presentation\Views\Edit;
 use ILIAS\Questions\Presentation\Views\Participant;
 
@@ -43,4 +44,15 @@ interface PublicInterface
         array $required_capabilities_class_names,
         int $owner_obj_id
     ): Edit;
+
+    /**
+     * Provides the answer forms of the owner directly, i.e. without a question
+     * page and without a stimulus.
+     *
+     * @param list<class-string<Capability>> $required_capabilities_class_names
+     */
+    public function getAnswerFormsView(
+        array $required_capabilities_class_names,
+        int $owner_obj_id
+    ): AnswerForms;
 }

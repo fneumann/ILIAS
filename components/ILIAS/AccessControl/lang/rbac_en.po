@@ -1766,6 +1766,9 @@ msgstr "Copy Permissions to other Role(s)"
 msgid "rbac_copy_role_remove_perm"
 msgstr "Remove Permissions"
 
+msgid "rbac_create_afrm"
+msgstr "Create Answer Forms"
+
 msgid "rbac_create_bibl"
 msgstr "Create Bibliography"
 

@@ -1766,6 +1766,9 @@ msgstr "Rechte auf andere Rolle(n) übertragen"
 msgid "rbac_copy_role_remove_perm"
 msgstr "Rechte entfernen"
 
+msgid "rbac_create_afrm"
+msgstr "Antwortformulare anlegen"
+
 msgid "rbac_create_bibl"
 msgstr "Literaturliste anlegen"
 

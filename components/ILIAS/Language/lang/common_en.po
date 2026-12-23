@@ -4284,6 +4284,9 @@ msgstr "Editing"
 msgid "obj_adve_desc"
 msgstr "Administration settings for the ILIAS Page Editor and the TinyMCE Editor"
 
+msgid "obj_afrm"
+msgstr "Answer Forms"
+
 msgid "obj_ass"
 msgstr "Asset"
 
@@ -5126,6 +5129,9 @@ msgstr "Objects"
 
 msgid "objf"
 msgstr "Object definitions"
+
+msgid "objs_afrm"
+msgstr "Answer Forms"
 
 msgid "objs_bibl"
 msgstr "Bibliographies"

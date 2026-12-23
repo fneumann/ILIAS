@@ -25,6 +25,7 @@ use ILIAS\Questions\AnswerForm\Capabilities\Factory as CapabilitiesFactory;
 use ILIAS\Questions\AnswerForm\Factory as AnswerFormFactory;
 use ILIAS\Questions\Attempt\Repository as AttemptRepository;
 use ILIAS\Questions\Presentation\Layout\Factory as LayoutFactory;
+use ILIAS\Questions\Presentation\Views\AnswerForms;
 use ILIAS\Questions\Presentation\Views\Edit;
 use ILIAS\Questions\Presentation\Views\Participant;
 use ILIAS\Questions\PublicInterface;
@@ -108,6 +109,24 @@ class DefaultPublicInterface implements PublicInterface
             $this->layout_factory,
             $this->capabilities_factory,
             $required_capabilities_class_names,
+            $owner_obj_id
+        );
+    }
+
+    #[\Override]
+    public function getAnswerFormsView(
+        array $required_capabilities_class_names,
+        int $owner_obj_id
+    ): AnswerForms {
+        return new AnswerForms(
+            $this->lng,
+            $this->refinery,
+            $this->ui_factory,
+            $this->global_tpl,
+            $this->questions_repository,
+            $this->attempt_repository,
+            $this->capabilities_factory->get($required_capabilities_class_names),
+            $this->getEditView($required_capabilities_class_names, $owner_obj_id),
             $owner_obj_id
         );
     }
